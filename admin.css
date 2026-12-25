@@ -1,0 +1,13 @@
+#app{display:grid;grid-template-columns:13rem 1fr;min-height:100dvh}
+nav{background:#2a2158;padding:1rem}
+nav button{text-align:left;background:none;margin:.2rem 0}
+nav button.on{background:#5B3FD1}
+#view{padding:1rem;width:100%;max-width:48rem;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+#menu{display:none}
+#msg{position:fixed;bottom:.5rem;right:.5rem;left:auto;background:#1F1F2E;color:#fff;padding:.5rem 1rem;border-radius:8px}
+#msg:empty{display:none}
+.card{border:1px solid #8884;border-radius:12px;padding:.8rem;margin:.8rem 0}
+.row>button{margin:0}
+.row{margin-top:.5rem}
+a{color:#7a5ce6;margin-right:1rem}
+@media(max-width:700px){#app{display:block}#menu{display:block;margin:0;border-radius:0}nav{display:none}nav.show{display:block}}

@@ -1,0 +1,42 @@
+body{margin:0;background:#F6F4FD;color:#1F1F2E;font:16px/1.5 system-ui,sans-serif}
+main{max-width:32rem;margin:auto;padding:1rem;animation:in .5s ease-out}
+img{display:block;width:13rem;margin:0 auto 1rem;border-radius:12px}
+label{display:block;margin-top:.9rem;font-weight:600}
+input,select,button{box-sizing:border-box;font:inherit;border-radius:8px;padding:.75rem}
+input:not([type=checkbox]),select{width:100%;border:1px solid #5A5A6E;background:#fff;color:#1F1F2E}
+button{width:100%;margin-top:1rem;border:0;background:#5B3FD1;color:#fff;font-weight:600;cursor:pointer;transition:transform .15s}
+button:active{transform:scale(.97)}
+button:disabled{opacity:.5}
+.row{display:flex;gap:.5rem}
+[hidden]{display:none!important}
+.bars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:80px;margin-top:1rem}
+.bars i{width:14px;border-radius:7px;background:#5B3FD1;transform-origin:bottom;transform:scaleY(.25)}
+.busy i{animation:sing .9s ease-in-out infinite alternate}
+.done i{background:#E8B23A;transform:scaleY(1);transition:.5s}
+.bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}
+.bars i:nth-child(4){animation-delay:.45s}.bars i:nth-child(5){animation-delay:.6s}
+.bars i{height:80px}
+progress{width:100%;accent-color:#5B3FD1}
+iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:.5rem}
+summary{font-weight:600;padding:.6rem 0;cursor:pointer}
+@keyframes sing{to{transform:scaleY(1)}}
+@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{display:flex;justify-content:flex-end}
+#mode{width:auto;margin:0;background:none;font-size:1.5rem}
+.tile{display:block;text-align:left;padding:1.1rem;font-size:1.1rem;background:linear-gradient(120deg,#5B3FD1,#7a5ce6);animation:in .4s both}
+.tile:hover{transform:translateY(-2px)}
+dialog{width:min(30rem,94vw);max-height:90dvh;border:0;border-radius:16px;padding:1rem;background:#fff;color:inherit;animation:in .3s}
+dialog::backdrop{background:#0008}
+input[type=file]{padding:.6rem 0}
+[data-theme=dark] body{background:#17152a;color:#EEEBFF}
+[data-theme=dark] dialog{background:#231f3d}
+[data-theme=dark] input,[data-theme=dark] select{background:#17152a!important;color:#EEEBFF!important}
+
+/* more than 6 buttons: make them smaller */
+#list:has(.tile:nth-child(7)) .tile { padding:.7rem; font-size:1rem; margin-top:.5rem; }
+
+/* more than 12 buttons: two columns */
+#list:has(.tile:nth-child(13)) { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
+#list:has(.tile:nth-child(13)) .tile { margin:0; font-size:.9rem; overflow-wrap:anywhere; }
