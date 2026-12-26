@@ -1,13 +1,38 @@
-#app{display:grid;grid-template-columns:13rem 1fr;min-height:100dvh}
-nav{background:#2a2158;padding:1rem}
-nav button{text-align:left;background:none;margin:.2rem 0}
-nav button.on{background:#5B3FD1}
-#view{padding:1rem;width:100%;max-width:48rem;box-sizing:border-box;min-width:0;overflow-wrap:anywhere}
+body{background:var(--soft)}
+#app{display:grid;grid-template-columns:15rem 1fr;min-height:100dvh}
+nav{background:var(--card);border-right:1px solid var(--line);padding:1.25rem .9rem}
+nav:before{content:'Ascend Voices';display:block;padding:0 .8rem 1rem;font:600 1.25rem Fraunces,Georgia,serif}
+nav button{display:block;text-align:left;margin:.2rem 0;border-color:transparent;background:transparent;color:var(--ink);border-radius:12px;font-weight:500}
+[data-theme=dark] nav button{color:var(--ink)}
+nav button.on{background:var(--brand);color:#fff;font-weight:700}
+[data-theme=dark] nav button.on{color:#000}
+#view{width:100%;max-width:54rem;min-width:0;padding:2rem;overflow-wrap:anywhere}
+#view>h2{font-size:2rem;margin:0 0 1rem}
+#view>h2:after{content:'';display:block;width:3rem;height:4px;margin-top:.4rem;border-radius:9px;background:var(--gold)}
+#view button{width:auto;margin:.8rem .5rem 0 0}
+#view .row{flex-wrap:wrap}
+#view .row input{flex:1;min-width:10rem;margin:0}
+#view .row button{margin:0}
+#view button.soft{background:transparent;border-color:var(--line);color:var(--ink)}
+#view button.danger{background:transparent;border-color:#d93a2f;color:#d93a2f}
+#view button.danger:hover{background:#d93a2f;color:#fff}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:1.2rem 1.3rem;margin:1rem 0;box-shadow:0 6px 20px #0000000a;animation:in .35s both}
+details.card>summary{font:600 1.15rem Fraunces,Georgia,serif}
+.card b{display:block}
+h3.card{display:inline-block;min-width:13rem;margin:0 1rem 1rem 0;vertical-align:top;border-top:4px solid var(--brand)}
+div.card>h3{margin-top:0}
+a{color:var(--brand);margin-right:1rem;font-weight:700}
+#menu,#theme{width:auto;margin:0}
 #menu{display:none}
-#msg{position:fixed;bottom:.5rem;right:.5rem;left:auto;background:#1F1F2E;color:#fff;padding:.5rem 1rem;border-radius:8px}
+#theme{position:fixed;top:.8rem;right:.8rem;z-index:30;width:44px;height:44px;padding:0;background:var(--card);border-color:var(--line);color:var(--ink)}
+#msg{position:fixed;bottom:1rem;right:1rem;z-index:40;max-width:calc(100vw - 2rem)}
 #msg:empty{display:none}
-.card{border:1px solid #8884;border-radius:12px;padding:.8rem;margin:.8rem 0}
-.row>button{margin:0}
-.row{margin-top:.5rem}
-a{color:#7a5ce6;margin-right:1rem}
-@media(max-width:700px){#app{display:block}#menu{display:block;margin:0;border-radius:0}nav{display:none}nav.show{display:block}}
+#login{margin-top:6vh}
+@media(max-width:700px){
+  #app{display:block}
+  #menu{display:block;margin:.8rem;background:var(--card);border-color:var(--line);color:var(--ink)}
+  nav{display:none;border:0;border-bottom:1px solid var(--line)}
+  nav.show{display:block;animation:in .25s}
+  #view{padding:1rem}
+  h3.card{display:block;margin-right:0}
+}

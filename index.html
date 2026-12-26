@@ -1,14 +1,14 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ascend Voices</title><link rel="stylesheet" href="style.css"></head><body><main>
-<header><button id="mode" aria-label="Light or dark mode"></button></header>
-<img src="logo.svg" alt="Ascend Voices">
+<title>Ascend Voices | Upload</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"></head><body><main>
+<header><div class="brand"><img src="logo.svg" alt="">Ascend Voices</div><button id="mode" aria-label="Light or dark mode"></button></header>
+<p class="eyebrow">Singers’ upload</p>
 <h2 id="title"></h2><p id="note" role="status"></p><div id="list"></div>
 <button id="back" hidden>Back to songs</button>
 <dialog id="gate"><h3 id="codeSong"></h3><label for="code">Song code</label><input id="code" autocomplete="off">
 <p id="err" role="alert"></p><button id="next">Continue</button><button id="leave">Back</button></dialog>
 <dialog id="dlg"><h3 id="chosen"></h3>
-<label for="who">Your name</label><input id="who" autocomplete="name">
+<label for="who">Your full name</label><input id="who" autocomplete="name">
 <label for="file">Your video</label><input id="file" type="file" accept="video/*,.mkv">
 <p><small>By uploading, you agree Ascend Voices may use your voice and video online.</small></p>
 <button id="go">Upload video</button>

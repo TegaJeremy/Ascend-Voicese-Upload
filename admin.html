@@ -1,6 +1,7 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Ascend Voices admin</title><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"></head><body>
+<title>Ascend Voices admin</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css"><link rel="stylesheet" href="admin.css"></head><body>
+<button id="theme" aria-label="Light or dark mode">🌓</button>
 <main id="login"><img src="logo.svg" alt="Ascend Voices">
 <label for="user">Username</label><input id="user" autocomplete="username">
 <label for="pass">Password</label><input id="pass" type="password"><button id="enter">Log in</button>
@@ -8,4 +9,17 @@
 <button id="first">Create super admin with the details above</button></details></main>
 <div id="app" hidden><button id="menu">☰ Menu</button><nav id="nav"></nav><section id="view"></section></div>
 <p id="msg" role="status"></p>
-<script src="config.js"></script><script src="notices.js"></script><script src="admin.js"></script><script src="admin-web.js"></script></body></html>
+<script src="config.js"></script><script src="notices.js"></script><script src="admin.js"></script><script src="admin-web.js"></script><script src="admin-compact.js"></script>
+<script>
+const root = document.documentElement;
+if (!root.dataset.theme) root.dataset.theme = matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light';
+document.getElementById('theme').onclick = () => {
+  root.dataset.theme = root.dataset.theme === 'dark' ? 'light' : 'dark';
+  try { localStorage.setItem('theme', JSON.stringify(root.dataset.theme)); } catch (e) {}
+};
+// colour the buttons by what they do
+new MutationObserver(() => document.querySelectorAll('#view button').forEach(b => {
+  if (/delete|remove|clear/i.test(b.textContent)) b.classList.add('danger');
+  else if (!/save|publish|add |open uploads|change password/i.test(b.textContent)) b.classList.add('soft');
+})).observe(document.getElementById('view'), { childList: true, subtree: true });
+</script></body></html>

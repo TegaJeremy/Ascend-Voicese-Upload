@@ -1,42 +1,50 @@
-body{margin:0;background:#F6F4FD;color:#1F1F2E;font:16px/1.5 system-ui,sans-serif}
-main{max-width:32rem;margin:auto;padding:1rem;animation:in .5s ease-out}
-img{display:block;width:13rem;margin:0 auto 1rem;border-radius:12px}
-label{display:block;margin-top:.9rem;font-weight:600}
-input,select,button{box-sizing:border-box;font:inherit;border-radius:8px;padding:.75rem}
-input:not([type=checkbox]),select{width:100%;border:1px solid #5A5A6E;background:#fff;color:#1F1F2E}
-button{width:100%;margin-top:1rem;border:0;background:#5B3FD1;color:#fff;font-weight:600;cursor:pointer;transition:transform .15s}
-button:active{transform:scale(.97)}
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600&family=DM+Sans:wght@400;500;700&display=swap');
+
+:root{--bg:#fff;--soft:#f6f4fa;--card:#fff;--ink:#17131f;--muted:#5d576b;--line:#e6e2ee;--brand:#4b2fb8;--gold:#e8b23a}
+[data-theme=dark]{--bg:#000;--soft:#0f0f0f;--card:#0c0c0c;--ink:#f5f5f5;--muted:#b3b3b3;--line:#282828;--brand:#a996ff;color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'DM Sans',system-ui,sans-serif}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.2}
+main{max-width:34rem;margin:auto;padding:1.25rem;animation:in .5s ease-out}
+header{display:flex;justify-content:space-between;align-items:center}
+.brand{display:flex;align-items:center;gap:.6rem;font:600 1.2rem Fraunces,Georgia,serif}
+.brand img,#login>img{background:#fff;border:1px solid var(--line);border-radius:12px;object-fit:contain}
+.brand img{width:44px;height:44px}
+#login>img{display:block;width:11rem;margin:0 auto 1rem}
+.eyebrow{margin:2rem 0 0;color:var(--brand);font-size:.75rem;font-weight:700;letter-spacing:.2em;text-transform:uppercase}
+#title{font-size:clamp(1.7rem,6vw,2.3rem);margin:.3rem 0 1rem}
+label{display:block;margin-top:1rem;font-weight:700;font-size:.9rem}
+input,select{width:100%;margin-top:.35rem;padding:.8rem 1rem;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--ink);font:inherit}
+input:focus,select:focus,button:focus-visible{outline:3px solid var(--gold);outline-offset:1px}
+button{width:100%;margin-top:.8rem;padding:.75rem 1.4rem;border:1.5px solid var(--brand);border-radius:99px;background:var(--brand);color:#fff;font:700 .95rem 'DM Sans',system-ui,sans-serif;cursor:pointer;transition:transform .2s,box-shadow .2s}
+[data-theme=dark] button{color:#000}
+button:hover{transform:translateY(-2px);box-shadow:0 8px 20px #0002}
+button:active{transform:scale(.98)}
 button:disabled{opacity:.5}
-.row{display:flex;gap:.5rem}
+#back,#leave,#close,#pause,#cancel,#mode{background:transparent;border-color:var(--line);color:var(--ink)}
+#mode{width:44px;height:44px;margin:0;padding:0;font-size:1.2rem}
+.tile{display:flex;justify-content:space-between;align-items:center;gap:.5rem;text-align:left;padding:1.2rem 1.4rem;border:1px solid var(--line);border-radius:18px;background:var(--card);color:var(--ink);font:600 1.15rem Fraunces,Georgia,serif;animation:in .45s both}
+[data-theme=dark] .tile{color:var(--ink)}
+.tile:after{content:'→';color:var(--gold);font-size:1.4rem}
+.tile:hover{border-color:var(--brand)}
+#list:has(.tile:nth-child(7)) .tile{padding:.8rem 1.1rem;font-size:1rem;margin-top:.5rem}
+#list:has(.tile:nth-child(13)){display:grid;grid-template-columns:1fr 1fr;gap:.5rem}
+#list:has(.tile:nth-child(13)) .tile{margin:0;font-size:.9rem;overflow-wrap:anywhere}
+dialog{width:min(30rem,94vw);max-height:92dvh;padding:1.5rem;border:1px solid var(--line);border-top:5px solid var(--gold);border-radius:22px;background:var(--card);color:var(--ink);animation:in .3s}
+dialog h3{margin:0;font-size:1.4rem}
+dialog::backdrop{background:#000a;backdrop-filter:blur(4px)}
+small{color:var(--muted)}
+.row{display:flex;gap:.6rem;align-items:center;margin-top:.5rem}
 [hidden]{display:none!important}
-.bars{display:flex;align-items:flex-end;justify-content:center;gap:8px;height:80px;margin-top:1rem}
-.bars i{width:14px;border-radius:7px;background:#5B3FD1;transform-origin:bottom;transform:scaleY(.25)}
+.bars{display:flex;justify-content:center;align-items:flex-end;gap:8px;height:56px;margin-top:1rem}
+.bars i{width:10px;height:56px;border-radius:99px;background:linear-gradient(var(--gold),var(--brand));transform-origin:bottom;transform:scaleY(.2)}
 .busy i{animation:sing .9s ease-in-out infinite alternate}
-.done i{background:#E8B23A;transform:scaleY(1);transition:.5s}
+.done i{background:var(--gold);transform:scaleY(1);transition:.5s}
 .bars i:nth-child(2){animation-delay:.15s}.bars i:nth-child(3){animation-delay:.3s}
 .bars i:nth-child(4){animation-delay:.45s}.bars i:nth-child(5){animation-delay:.6s}
-.bars i{height:80px}
-progress{width:100%;accent-color:#5B3FD1}
-iframe{width:100%;aspect-ratio:16/9;border:0;margin-top:.5rem}
-summary{font-weight:600;padding:.6rem 0;cursor:pointer}
+progress{width:100%;height:10px;accent-color:var(--brand)}
+iframe{width:100%;aspect-ratio:16/9;border:0;border-radius:12px;margin-top:.75rem}
+summary{cursor:pointer;font-weight:700;padding:.4rem 0}
 @keyframes sing{to{transform:scaleY(1)}}
-@keyframes in{from{opacity:0;transform:translateY(8px)}}
+@keyframes in{from{opacity:0;transform:translateY(10px)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
-
-header{display:flex;justify-content:flex-end}
-#mode{width:auto;margin:0;background:none;font-size:1.5rem}
-.tile{display:block;text-align:left;padding:1.1rem;font-size:1.1rem;background:linear-gradient(120deg,#5B3FD1,#7a5ce6);animation:in .4s both}
-.tile:hover{transform:translateY(-2px)}
-dialog{width:min(30rem,94vw);max-height:90dvh;border:0;border-radius:16px;padding:1rem;background:#fff;color:inherit;animation:in .3s}
-dialog::backdrop{background:#0008}
-input[type=file]{padding:.6rem 0}
-[data-theme=dark] body{background:#17152a;color:#EEEBFF}
-[data-theme=dark] dialog{background:#231f3d}
-[data-theme=dark] input,[data-theme=dark] select{background:#17152a!important;color:#EEEBFF!important}
-
-/* more than 6 buttons: make them smaller */
-#list:has(.tile:nth-child(7)) .tile { padding:.7rem; font-size:1rem; margin-top:.5rem; }
-
-/* more than 12 buttons: two columns */
-#list:has(.tile:nth-child(13)) { display:grid; grid-template-columns:1fr 1fr; gap:.5rem; }
-#list:has(.tile:nth-child(13)) .tile { margin:0; font-size:.9rem; overflow-wrap:anywhere; }
