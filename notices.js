@@ -16,6 +16,7 @@ document.head.append(Object.assign(document.createElement('style'), { textConten
 // Say what really went wrong instead of "Failed to fetch"
 const realFetch = window.fetch.bind(window);
 window.fetch = async (url, options) => {
+  if (url !== window.API && url !== window.AUTH) return realFetch(url, options);
   const admin = !!document.getElementById('nav');
   const login = url === window.AUTH;
   const link = String(url || '');
