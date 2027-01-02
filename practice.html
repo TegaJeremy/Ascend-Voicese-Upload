@@ -1,0 +1,37 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1"><meta name="robots" content="noindex">
+<title>Ascend Voices | Practice</title><link rel="icon" href="logo.svg"><link rel="stylesheet" href="style.css">
+<style>.file{border:1px solid var(--line);border-radius:16px;padding:.8rem 1.1rem;margin:.7rem 0;background:var(--card)}
+.file .row button{margin:0}audio{width:100%;margin-top:.5rem}</style></head><body><main>
+<header><div class="brand"><img src="logo.svg" alt="">Ascend Voices</div></header>
+<p class="eyebrow">Practice room</p><h2 id="title">Learn your part 🎧</h2><p id="note" role="status">Loading…</p><div id="list"></div>
+</main><script src="config.js"></script><script src="notices.js"></script><script>
+try { document.documentElement.dataset.theme = JSON.parse(localStorage.getItem('theme')) || (matchMedia('(prefers-color-scheme:dark)').matches ? 'dark' : 'light'); } catch (e) {}
+const API2 = AUTH.replace(/auth$/, 'practice');
+const slug = new URLSearchParams(location.search).get('f') || '';
+const el = (tag, props, ...kids) => { const e = Object.assign(document.createElement(tag), props); e.append(...kids); return e; };
+const note = t => document.getElementById('note').textContent = t;
+async function ask(query = '') {
+  const r = await (await fetch(`${API2}?f=${encodeURIComponent(slug)}${query}`)).json();
+  if (!r.ok) throw new Error(r.error);
+  return r;
+}
+function fileRow(f) {
+  const player = el('div', {});
+  const listen = el('button', { textContent: 'Listen', onclick: async () => {
+    try { player.replaceChildren(el('audio', { controls: true, autoplay: true, src: (await ask(`&play=1&file=${f.id}`)).url })); }
+    catch (e) { note(e.message); }
+  } });
+  const save = el('button', { textContent: 'Download', onclick: async () => {
+    try { location.assign((await ask(`&file=${f.id}`)).url); } catch (e) { note(e.message); }
+  } });
+  const pdf = /\.pdf$/i.test(f.name);
+  return el('div', { className: 'file' }, el('b', { textContent: f.part }), el('div', {}, el('small', { textContent: f.name })),
+    el('div', { className: 'row' }, ...(pdf ? [save] : [listen, save])), player);
+}
+ask().then(r => {
+  document.getElementById('title').textContent = (r.locked ? '🔒 ' : '🎧 ') + r.name;
+  note(r.locked ? 'Not open yet. Check back soon.' : r.files.length ? '' : 'No files yet.');
+  document.getElementById('list').append(...r.files.sort((a, b) => a.part.localeCompare(b.part)).map(fileRow));
+}).catch(e => note(e.message));
+</script></body></html>
